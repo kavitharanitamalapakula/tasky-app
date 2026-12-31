@@ -1,0 +1,418 @@
+@use './variables' as v;
+
+// ---------------------------------------------------------------------------
+// Application shell: sidebar + top bar
+// (index.css carries the legacy rules; these refine the refreshed purple look)
+// ---------------------------------------------------------------------------
+.app-shell {
+  height: 100vh;
+  height: 100dvh;
+}
+
+.sidebar {
+  width: 244px;
+  flex: 0 0 244px;
+  padding: 22px 16px 18px;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  transition: transform .24s ease;
+}
+
+.brand-row {
+  height: 44px;
+  gap: 11px;
+  padding: 0 6px;
+}
+
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  color: #fff;
+  background: linear-gradient(140deg, #8d6ef0, #6444cc);
+  box-shadow: 0 9px 18px rgba(100, 68, 204, .3);
+}
+
+.brand-name {
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -.03em;
+}
+
+.brand-copy small {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.sidebar-nav {
+  gap: 3px;
+  margin-top: 26px;
+}
+
+.nav-link {
+  gap: 12px;
+  min-height: 42px;
+  padding: 0 12px;
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.nav-link svg {
+  flex: 0 0 auto;
+}
+
+.nav-link:hover {
+  color: var(--accent-dark);
+  background: var(--surface-soft);
+}
+
+.nav-link-active,
+.nav-link-active:hover,
+.nav-link-active:focus-visible {
+  color: #fff;
+  background: linear-gradient(120deg, #8a6af0, #6b48dc);
+  box-shadow: 0 10px 20px rgba(107, 72, 220, .26);
+  font-weight: 600;
+}
+
+.nav-link-active svg {
+  stroke-width: 2.2;
+}
+
+.nav-group {
+  display: grid;
+  gap: 3px;
+}
+
+.nav-group-toggle {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-family: var(--font-body);
+  text-align: left;
+}
+
+.nav-group-toggle:hover {
+  background: var(--surface-soft);
+}
+
+.nav-group-chevron {
+  margin-left: auto;
+  transition: transform .2s ease;
+}
+
+.nav-group.is-open .nav-group-chevron {
+  transform: rotate(180deg);
+}
+
+.nav-children {
+  display: grid;
+  gap: 2px;
+  padding: 3px 0 3px 21px;
+}
+
+.nav-children .nav-link {
+  gap: 10px;
+  min-height: 36px;
+  padding: 0 10px;
+  font-size: 12.8px;
+}
+
+.nav-children .nav-link-active,
+.nav-children .nav-link-active:hover {
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+  box-shadow: none;
+  font-weight: 600;
+}
+
+.sidebar-note {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  margin: auto 0 0;
+  padding: 14px 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: linear-gradient(160deg, #f5f1ff, #ebe5fd);
+  color: var(--text);
+  text-align: center;
+}
+
+.sidebar-note-art {
+  width: 78px;
+  height: 58px;
+  margin-bottom: 4px;
+  background: url('/images/sprout.png') center 52% / 132% no-repeat;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 55%, #000 46%, transparent 80%);
+  mask-image: radial-gradient(ellipse at 50% 55%, #000 46%, transparent 80%);
+}
+
+.sidebar-note strong {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.sidebar-note small {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.sidebar-note-heart {
+  margin-top: 6px;
+  color: #8a6af0;
+  fill: currentColor;
+}
+
+// Top bar -------------------------------------------------------------------
+.topbar {
+  height: 76px;
+  flex: 0 0 76px;
+  gap: 14px;
+  padding: 0 clamp(18px, 2.4vw, 34px);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.topbar-search {
+  width: min(330px, 38vw);
+  height: 42px;
+  margin: 0 auto;
+  padding: 0 16px;
+  gap: 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  background: var(--surface-soft);
+  transition: border-color .16s ease, box-shadow .16s ease;
+}
+
+.topbar-search svg {
+  flex: 0 0 auto;
+  color: var(--muted);
+}
+
+.topbar-search input {
+  font-size: 12.5px;
+}
+
+.topbar-search input::placeholder {
+  color: var(--muted);
+}
+
+.topbar-search:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(124, 92, 224, .1);
+}
+
+.topbar-actions {
+  gap: 6px;
+}
+
+.icon-button {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  color: var(--muted);
+}
+
+.icon-button:hover {
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+}
+
+.profile-chip {
+  gap: 9px;
+  margin-left: 4px;
+  padding: 4px 10px 4px 4px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-soft);
+  transition: border-color .16s ease, background .16s ease;
+}
+
+.profile-chip:hover {
+  border-color: #dcd2f8;
+  background: var(--accent-soft);
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  color: #fff;
+  background: linear-gradient(140deg, #8d6ef0, #6444cc);
+  box-shadow: none;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.profile-name {
+  max-width: 140px;
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.profile-chevron {
+  flex: 0 0 auto;
+  color: var(--muted);
+}
+
+// Main column ---------------------------------------------------------------
+.app-shell .main-column {
+  width: calc(100% - 244px);
+  margin-left: 244px;
+}
+
+.main-content {
+  padding: 32px clamp(18px, 2.4vw, 34px) 40px;
+}
+
+.footer {
+  padding: 0 clamp(18px, 2.4vw, 34px) 22px;
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+// Dark theme ---------------------------------------------------------------
+:root[data-theme='dark'] {
+  .sidebar-note {
+    border-color: #352d57;
+    background: linear-gradient(160deg, #272046, #221c3c);
+  }
+
+  .sidebar-note-art {
+    filter: saturate(.92);
+    opacity: .58;
+  }
+
+  .profile-chip:hover {
+    border-color: #453b6b;
+  }
+
+  .brand-mark,
+  .avatar {
+    box-shadow: none;
+  }
+
+  .nav-link-active,
+  .nav-link-active:hover {
+    background: linear-gradient(120deg, #7d5ce8, #5b3cc4);
+  }
+}
+
+// Responsive ---------------------------------------------------------------
+@include v.below(1024px) {
+  .app-shell .sidebar {
+    width: 276px;
+    flex-basis: 276px;
+    padding: 22px 16px 18px;
+    z-index: 40;
+    overflow-y: auto;
+    box-shadow: none;
+    transform: translateX(-100%);
+    transition: transform .24s ease;
+  }
+
+  .app-shell .sidebar-mobile-open {
+    transform: translateX(0);
+    box-shadow: 18px 0 44px rgba(40, 25, 80, .16);
+  }
+
+  .app-shell .sidebar .brand-row {
+    justify-content: flex-start;
+    padding: 0 6px;
+  }
+
+  .app-shell .sidebar .brand-name {
+    display: block;
+  }
+
+  .app-shell .sidebar .nav-link {
+    justify-content: flex-start;
+    padding: 0 12px;
+  }
+
+  .app-shell .sidebar .nav-link span {
+    display: inline;
+  }
+
+  .app-shell .sidebar .nav-children .nav-link {
+    padding: 0 10px;
+  }
+
+  .app-shell .sidebar .sidebar-nav {
+    margin-top: 26px;
+  }
+
+  .app-shell .sidebar .sidebar-note {
+    display: grid;
+  }
+
+  .app-shell .sidebar .sidebar-close {
+    display: inline-grid;
+    margin-left: auto;
+  }
+
+  .app-shell .main-column {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .menu-button {
+    display: inline-grid;
+    margin-left: -6px;
+  }
+
+  .mobile-scrim {
+    position: fixed;
+    z-index: 39;
+    inset: 0;
+    border: 0;
+    background: rgba(30, 20, 60, .42);
+  }
+}
+
+@include v.below(680px) {
+  .topbar {
+    height: 64px;
+    flex-basis: 64px;
+    padding: 0 16px;
+  }
+
+  .topbar-search {
+    display: none;
+  }
+
+  .topbar-actions {
+    margin-left: auto;
+    gap: 2px;
+  }
+
+  .profile-chip {
+    margin-left: 2px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .profile-name,
+  .profile-chevron {
+    display: none;
+  }
+
+  .logout-button {
+    display: inline-grid;
+  }
+
+  .main-content {
+    padding: 22px 16px 32px;
+  }
+}

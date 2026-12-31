@@ -21,10 +21,11 @@ export default function DailyTrackingPage() {
 
   useEffect(() => {
     let active = true
-    setTrackingError('')
     getDailyTracking(date)
       .then((items) => {
-        if (active) setOccurrences(items)
+        if (!active) return
+        setOccurrences(items)
+        setTrackingError('')
       })
       .catch((error) => {
         if (active) setTrackingError(error.message)
