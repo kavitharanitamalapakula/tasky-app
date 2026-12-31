@@ -1,0 +1,13 @@
+const router = require('express').Router();
+const auth = require('../middleware/authMiddleware');
+const c = require('../controllers/trackingController');
+router.use(auth);
+router.post('/generate', c.generate);
+router.get('/daily', c.daily);
+router.get('/weekly', c.weekly);
+router.get('/monthly', c.monthly);
+router.get('/consistency', c.consistency);
+router.get('/streaks', c.streaks);
+router.get('/history', c.history);
+router.patch('/occurrences/:id', c.updateOccurrence);
+module.exports = router;

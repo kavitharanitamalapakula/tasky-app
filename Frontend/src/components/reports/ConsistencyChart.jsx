@@ -1,0 +1,5 @@
+import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+
+export default function ConsistencyChart({ data }) {
+  return <div className="chart-wrap report-chart"><ResponsiveContainer width="100%" height="100%"><AreaChart data={data} margin={{ top: 8, right: 8, left: -20, bottom: 0 }}><defs><linearGradient id="reportScoreFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#806add" stopOpacity={0.2} /><stop offset="95%" stopColor="#806add" stopOpacity={0.01} /></linearGradient></defs><CartesianGrid strokeDasharray="3 5" vertical={false} stroke="var(--border)" /><XAxis dataKey="day" tickLine={false} axisLine={false} tick={{ fill: 'var(--muted)', fontSize: 12 }} /><YAxis domain={[0, 100]} tickLine={false} axisLine={false} tick={{ fill: 'var(--muted)', fontSize: 11 }} /><Tooltip formatter={(value) => [`${value}%`, 'Consistency']} contentStyle={{ borderRadius: 12, border: '1px solid var(--border)', background: 'var(--surface)' }} /><Area type="monotone" dataKey="score" stroke="#806add" strokeWidth={2.5} fill="url(#reportScoreFill)" /></AreaChart></ResponsiveContainer></div>
+}

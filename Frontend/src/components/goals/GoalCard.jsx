@@ -1,0 +1,6 @@
+import { CalendarDays, CircleCheck, Pencil, Trash2 } from 'lucide-react'
+
+export default function GoalCard({ goal, onEdit, onDelete }) {
+  const done = goal.progress >= 100
+  return <article className="goal-card"><div className="goal-card-top"><span className={`goal-icon${done ? ' goal-icon-done' : ''}`}>{done ? <CircleCheck size={20} /> : '✳'}</span><div className="goal-actions"><button className="icon-button" aria-label="Edit goal" onClick={() => onEdit(goal)}><Pencil size={16} /></button><button className="icon-button danger-hover" aria-label="Delete goal" onClick={() => onDelete(goal)}><Trash2 size={16} /></button></div></div><h3>{goal.title}</h3><p>{goal.description || 'A meaningful step toward the life you want.'}</p>{goal.target && <div className="goal-target"><span>Target</span><strong>{goal.target}</strong></div>}<div className="goal-progress-head"><span>Progress</span><strong>{goal.progress || 0}%</strong></div><div className="progress-track"><span style={{ width: `${goal.progress || 0}%` }} /></div><div className="goal-card-bottom"><span><CalendarDays size={14} />{goal.targetDate ? new Date(`${goal.targetDate}T12:00:00`).toLocaleDateString('en', { month: 'short', day: 'numeric', year: 'numeric' }) : 'No target date'}</span></div></article>
+}

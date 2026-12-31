@@ -1,0 +1,11 @@
+const router = require('express').Router();
+const auth = require('../middleware/authMiddleware');
+const c = require('../controllers/reportController');
+router.use(auth);
+router.get('/daily', c.daily);
+router.get('/weekly', c.weekly);
+router.get('/monthly', c.monthly);
+router.get('/trends', c.trends);
+router.get('/completed-missed', c.completedVsMissed);
+router.get('/categories', c.categoryWise);
+module.exports = router;

@@ -1,0 +1,9 @@
+import { Link } from 'react-router-dom'
+import { Bell, ChevronRight, Moon, UserRound } from 'lucide-react'
+import { useTheme } from '../../context/ThemeContext'
+import PageHeader from '../../components/layout/PageHeader'
+
+export default function Settings() {
+  const { theme, toggleTheme } = useTheme()
+  return <><PageHeader eyebrow="MAKE IT YOURS" title="Settings" description="Tune your Trackwise space to work the way you do." /><div className="settings-layout"><section className="panel settings-panel"><div className="settings-panel-heading"><div><h2>Preferences</h2><p>Personalize how Trackwise feels.</p></div></div><button className="setting-row" onClick={toggleTheme}><span className="setting-icon"><Moon size={18} /></span><span><strong>Appearance</strong><small>{theme === 'light' ? 'Light theme' : 'Dark theme'}</small></span><span className="setting-value">{theme === 'light' ? 'Light' : 'Dark'} <ChevronRight size={16} /></span></button><Link className="setting-row" to="/settings/reminders"><span className="setting-icon"><Bell size={18} /></span><span><strong>Reminders</strong><small>Choose which reminders you receive.</small></span><span className="setting-value"><ChevronRight size={16} /></span></Link><Link className="setting-row" to="/profile"><span className="setting-icon"><UserRound size={18} /></span><span><strong>Profile & account</strong><small>Update your personal information.</small></span><span className="setting-value"><ChevronRight size={16} /></span></Link></section><div className="settings-tip"><span>✳</span><div><strong>Your space, your pace.</strong><p>Make the settings feel right for you, then get back to what matters.</p></div></div></div></>
+}

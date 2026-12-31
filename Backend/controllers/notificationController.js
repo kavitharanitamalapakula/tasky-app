@@ -1,0 +1,9 @@
+const Notification = require('../models/Notification');
+const { success } = require('../utils/responseUtils');
+const { generateScheduledNotifications } = require('../services/notificationService');
+exports.createNotification = async (req, res, next) => { try { success(res, 201, 'Notification created', await Notification.create({ ...req.body, user: req.user.id })); } catch (err) { next(err); } };
+exports.getNotifications = async (req, res, next) => { try { const filter = { user: req.user.id }; if (req.query.read !== undefined) filter.read = req.query.read === 'true'; success(res, 200, 'Notifications retrieved', await Notification.find(filter).sort({ createdAt: -1 })); } catch (err) { next(err); } };
+exports.markRead = async (req, res, next) => { try { const item = await Notification.findOneAndUpdate({ _id: req.params.id, user: req.user.id }, { read: true }, { new: true }); if (!item) return res.status(404).json({ success: false, message: 'Notification not found' }); success(res, 200, 'Notification marked read', item); } catch (err) { next(err); } };
+exports.deleteNotification = async (req, res, next) => { try { const item = await Notification.findOneAndDelete({ _id: req.params.id, user: req.user.id }); if (!item) return res.status(404).json({ success: false, message: 'Notification not found' }); success(res, 200, 'Notification deleted'); } catch (err) { next(err); } };
+exports.markAllRead = async (req, res, next) => { try { await Notification.updateMany({ user: req.user.id, read: false }, { read: true }); success(res, 200, 'Notifications marked read'); } catch (err) { next(err); } };
+exports.generateReminders = async (req, res, next) => { try { const items = await generateScheduledNotifications(req.user.id); success(res, 200, 'Reminders generated', items); } catch (err) { next(err); } };

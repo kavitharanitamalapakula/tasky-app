@@ -1,0 +1,11 @@
+const router = require('express').Router();
+const auth = require('../middleware/authMiddleware');
+const validate = require('../middleware/validationMiddleware');
+const v = require('../validators/habitValidator');
+const c = require('../controllers/habitController');
+router.use(auth);
+router.route('/').get(c.getHabits).post(v, validate, c.createHabit);
+router.route('/:id').get(c.getHabit).put(c.updateHabit).delete(c.deleteHabit);
+router.patch('/:id/active', c.toggleHabit);
+router.get('/:id/history', c.getHistory);
+module.exports = router;

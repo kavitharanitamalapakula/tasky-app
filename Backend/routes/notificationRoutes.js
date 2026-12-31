@@ -1,0 +1,10 @@
+const router = require('express').Router();
+const auth = require('../middleware/authMiddleware');
+const c = require('../controllers/notificationController');
+router.use(auth);
+router.route('/').get(c.getNotifications).post(c.createNotification);
+router.post('/generate-reminders', c.generateReminders);
+router.patch('/read-all', c.markAllRead);
+router.patch('/:id/read', c.markRead);
+router.delete('/:id', c.deleteNotification);
+module.exports = router;

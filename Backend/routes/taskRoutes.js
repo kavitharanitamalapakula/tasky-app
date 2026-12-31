@@ -1,0 +1,13 @@
+const router = require('express').Router();
+const auth = require('../middleware/authMiddleware');
+const validate = require('../middleware/validationMiddleware');
+const v = require('../validators/taskValidator');
+const c = require('../controllers/taskController');
+router.use(auth);
+router.get('/today', c.getToday);
+router.get('/upcoming', c.getUpcoming);
+router.get('/missed', c.getMissed);
+router.route('/').get(c.getTasks).post(v.createTask, validate, c.createTask);
+router.route('/:id').get(c.getTask).put(c.updateTask).delete(c.deleteTask);
+router.patch('/:id/status', c.updateStatus);
+module.exports = router;
