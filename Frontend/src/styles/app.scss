@@ -1,0 +1,6 @@
+// Entry point for the refreshed UI layer. Loaded after index.css so these
+// tokens and component styles refine the existing visual system.
+@use './global';
+@use './layout';
+@use './auth';
+@use './dashboard';

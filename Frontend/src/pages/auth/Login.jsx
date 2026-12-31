@@ -1,8 +1,18 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Eye, EyeOff, ListTodo } from 'lucide-react'
+import { ArrowRight, CircleAlert, CircleCheck, Eye, EyeOff, LoaderCircle, Lock, Mail, Sparkles } from 'lucide-react'
 import { toast } from 'react-toastify'
 import { useAuth } from '../../context/AuthContext'
+
+const weekPreview = [
+  { day: 'Monday', label: 'M', fill: 100, tone: 'done' },
+  { day: 'Tuesday', label: 'T', fill: 100, tone: 'done' },
+  { day: 'Wednesday', label: 'W', fill: 100, tone: 'done' },
+  { day: 'Thursday', label: 'T', fill: 100, tone: 'done' },
+  { day: 'Friday', label: 'F', fill: 100, tone: 'done' },
+  { day: 'Saturday', label: 'S', fill: 55, tone: 'partial' },
+  { day: 'Sunday', label: 'S', fill: 0, tone: 'empty', today: true },
+]
 
 export default function Login() {
   const { login } = useAuth()
@@ -32,75 +42,147 @@ export default function Login() {
   }
 
   return (
-    <AuthFrame title="Welcome Back!" description="Please enter login details below">
+    <AuthFrame title="Welcome back" description="Pick up where you left off — your day is waiting.">
       <form className="auth-form" onSubmit={submit} noValidate>
-        <label className="field"><span className="field-label">Email</span><input className="auth-input" type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="Enter the email" /></label>
-        <label className="field"><span className="field-label">Password</span><span className="password-wrap"><input className="auth-input" type={visible ? 'text' : 'password'} autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} placeholder="Enter the Password" /><button type="button" className="password-toggle" onClick={() => setVisible((value) => !value)} aria-label={visible ? 'Hide password' : 'Show password'}>{visible ? <EyeOff size={18} /> : <Eye size={18} />}</button></span></label>
-        {error && <div className="auth-error" role="alert">{error}</div>}
-        <div className="auth-forgot"><Link to="/forgot-password">Forgot password?</Link></div>
-        <button className="button button-primary button-full" disabled={loading}>{loading ? 'Signing in…' : 'Sign in'}</button>
+        <label className="field">
+          <span className="field-label">Email</span>
+          <span className="auth-control">
+            <Mail size={17} aria-hidden="true" />
+            <input
+              className="auth-input auth-input-icon"
+              type="email"
+              autoComplete="email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              placeholder="you@example.com"
+            />
+          </span>
+        </label>
+        <label className="field">
+          <span className="field-label">Password</span>
+          <span className="auth-control password-wrap">
+            <Lock size={17} aria-hidden="true" />
+            <input
+              className="auth-input auth-input-icon"
+              type={visible ? 'text' : 'password'}
+              autoComplete="current-password"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              placeholder="Enter your password"
+            />
+            <button
+              type="button"
+              className="password-toggle"
+              onClick={() => setVisible((value) => !value)}
+              aria-label={visible ? 'Hide password' : 'Show password'}
+            >
+              {visible ? <EyeOff size={18} aria-hidden="true" /> : <Eye size={18} aria-hidden="true" />}
+            </button>
+          </span>
+        </label>
+        {error && (
+          <div className="auth-error" role="alert">
+            <CircleAlert size={17} aria-hidden="true" />
+            <span>{error}</span>
+          </div>
+        )}
+        <div className="auth-forgot">
+          <Link to="/forgot-password">Forgot password?</Link>
+        </div>
+        <button className="button button-primary button-full" disabled={loading}>
+          {loading ? (
+            <>
+              <LoaderCircle size={18} className="auth-spin" aria-hidden="true" />
+              Signing in…
+            </>
+          ) : (
+            <>
+              Sign in
+              <ArrowRight size={17} aria-hidden="true" />
+            </>
+          )}
+        </button>
       </form>
-      <div className="auth-divider"><span>Or continue</span></div>
-      <button type="button" className="google-button" onClick={() => toast.info('Google sign-in can be connected to your authentication provider.')}>
+      <div className="auth-divider">
+        <span>Or continue with</span>
+      </div>
+      <button
+        type="button"
+        className="google-button"
+        onClick={() => toast.info('Google sign-in can be connected to your authentication provider.')}
+      >
         <span className="google-mark" aria-hidden="true">G</span>
         Log in with Google
       </button>
-      <p className="auth-switch">Don't have an account? <Link to="/register">Sign Up</Link></p>
+      <p className="auth-switch">
+        New to MyConsistency? <Link to="/register">Create an account</Link>
+      </p>
     </AuthFrame>
   )
 }
 
 export function AuthFrame({ title, description, children }) {
   return (
-    <main className="auth-page">
-      <div className="auth-card">
-        <section className="auth-main">
-          <Link className="auth-brand" to="/login"><span className="auth-brand-icon"><ListTodo size={25} /></span><span>Tasky</span></Link>
-          <div className="auth-mobile-brand"><span className="auth-brand-icon"><ListTodo size={22} /></span><span>Tasky</span></div>
-          <div className="auth-content">
-            <div className="auth-heading"><h1>{title}</h1><p>{description}</p></div>
-            {children}
-          </div>
-        </section>
-        <aside className="auth-aside" aria-label="Tasky productivity preview">
-          <div className="auth-illustration">
-            <div className="floating-check floating-check-one"><span>✓</span></div>
-            <div className="floating-check floating-check-two"><span>✓</span></div>
-            <div className="floating-check floating-check-three"><span>✓</span></div>
-            <svg className="tasky-people" viewBox="0 0 360 290" role="img" aria-label="People organizing tasks">
-              <g fill="none" stroke="#202334" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="124" cy="68" r="38" fill="#eef0ff"/>
-                <path d="M111 64c5 11 20 11 27 0M117 48v6M141 48v6"/>
-                <path d="M143 91c20 10 31 23 41 46M88 111c-20 24-29 57-36 88"/>
-                <path d="M126 105c-8 48-4 100 8 153M128 140c28 3 53 13 75 29"/>
-                <path d="M134 258c-24 0-43 2-57 9M134 258c15 0 33 3 48 9"/>
-                <rect x="194" y="36" width="108" height="196" rx="5" fill="#fff" stroke="#7f72df"/>
-                <rect x="205" y="47" width="85" height="174" rx="3" fill="#ffd67a"/>
-                <path d="M223 49v-12h49v12M220 70h52M220 98h52M220 126h52M220 154h52M220 182h52M220 210h36"/>
-                <g stroke="#29304e" strokeWidth="2">
-                  <rect x="227" y="85" width="12" height="12"/><path d="M230 91l4 4 8-10"/>
-                  <rect x="227" y="113" width="12" height="12"/><path d="M230 119l4 4 8-10"/>
-                  <rect x="227" y="141" width="12" height="12"/>
-                  <rect x="227" y="169" width="12" height="12"/>
-                  <rect x="227" y="197" width="12" height="12"/>
-                </g>
-              </g>
-              <circle cx="294" cy="44" r="13" fill="#252c45"/><path d="M290 44l3 3 7-8" fill="none" stroke="#fff" strokeWidth="3"/>
-            </svg>
-            <div className="auth-checklist">
-              <div className="auth-checklist-lines"><span/><span/><span/><span/></div>
-              <div className="auth-checklist-list">
-                <span><i>✓</i></span><span><i>✓</i></span><span><i>✓</i></span><span><i>✓</i></span>
-              </div>
-              <div className="auth-person">
-                <span className="person-head"/><span className="person-body"/><span className="person-leg person-leg-one"/><span className="person-leg person-leg-two"/>
-              </div>
+    <main className="auth-shell">
+      <aside className="auth-story" aria-label="About MyConsistency">
+        <Link className="auth-brand" to="/login">
+          <span className="auth-brand-mark" aria-hidden="true"><CircleCheck size={20} /></span>
+          <span>MyConsistency</span>
+        </Link>
+
+        <div className="auth-story-body">
+          <span className="auth-eyebrow"><Sparkles size={14} aria-hidden="true" /> Plan · Track · Grow</span>
+          <p className="auth-story-title">Consistency is a quiet kind of progress.</p>
+          <p className="auth-story-copy">
+            One calm place for your tasks, habits, goals and journal — so the small daily wins
+            get the credit they deserve.
+          </p>
+
+          <div
+            className="auth-ledger"
+            role="img"
+            aria-label="Example week of consistency tracking: five days complete, one partly done, and today still open."
+          >
+            <div className="auth-ledger-head">
+              <strong>Weekly rhythm</strong>
+              <span className="auth-ledger-pill">Daily check-ins</span>
+            </div>
+            <div className="auth-ledger-days">
+              {weekPreview.map(({ day, label, fill, tone, today }) => (
+                <span
+                  key={day}
+                  className={`ledger-day ledger-day-${tone}${today ? ' ledger-day-today' : ''}`}
+                >
+                  <span className="ledger-day-label">{label}</span>
+                  <span className="ledger-bar">
+                    <span className="ledger-bar-fill" style={{ '--fill': `${fill}%` }} />
+                  </span>
+                </span>
+              ))}
             </div>
           </div>
-          <p>Manage your tasks in a easy and more efficient way with Tasky...</p>
-          <div className="auth-carousel-dots"><span/><span/><span/></div>
-        </aside>
-      </div>
+        </div>
+
+        <p className="auth-story-foot">
+          <span><CircleCheck size={14} aria-hidden="true" /> Daily check-ins</span>
+          <span><CircleCheck size={14} aria-hidden="true" /> Streaks &amp; reports</span>
+          <span><CircleCheck size={14} aria-hidden="true" /> Goals, habits &amp; journal</span>
+        </p>
+      </aside>
+
+      <section className="auth-panel">
+        <div className="auth-panel-inner">
+          <div className="auth-mobile-brand">
+            <span className="auth-brand-mark" aria-hidden="true"><CircleCheck size={18} /></span>
+            <span>MyConsistency</span>
+          </div>
+          <div className="auth-heading">
+            <h1>{title}</h1>
+            <p>{description}</p>
+          </div>
+          {children}
+        </div>
+      </section>
     </main>
   )
 }

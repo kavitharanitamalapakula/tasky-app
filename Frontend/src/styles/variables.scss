@@ -1,0 +1,41 @@
+// Design tokens for the refreshed MyConsistency interface.
+// index.css holds the legacy component styles; this layer overrides the theme
+// tokens and provides the dedicated SCSS for the shell, Login and Dashboard.
+
+$font-display: 'Plus Jakarta Sans', 'DM Sans', system-ui, sans-serif;
+$font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+$ink: #241d3f;
+$ink-soft: #34295c;
+$paper: #ffffff;
+$bg: #f5f3fc;
+
+$text: #241d3f;
+$muted: #6f6987;
+$border: #ece7f9;
+
+$accent: #7c5ce0;
+$accent-dark: #6444cc;
+$accent-soft: #f0ebfe;
+$accent-bright: #a992f5;
+
+$green: #22a06b;
+$green-bright: #35c08f;
+$amber: #e39a2d;
+$danger: #e05252;
+
+$radius-sm: 10px;
+$radius-md: 14px;
+$radius-lg: 20px;
+
+@mixin below($width) {
+  @media (max-width: $width) {
+    @content;
+  }
+}
+
+@mixin above($width) {
+  @media (min-width: $width) {
+    @content;
+  }
+}
